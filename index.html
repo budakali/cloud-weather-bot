@@ -1,57 +1,163 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cloud-Native Kıyafet Öneri Otomasyonu</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>body { font-family: 'Inter', sans-serif; }</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Şehir Bazlı Kıyafet Öneri Sistemi</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between">
+<body class="bg-slate-900 text-slate-100 min-h-screen flex items-center justify-center p-6">
+  <div class="w-full max-w-lg bg-slate-800 border border-slate-700 rounded-2xl p-8 shadow-2xl">
+    <h1 class="text-2xl font-bold text-indigo-400 mb-2">🌤️ Şehir Seçimi ve Telegram Bağlantısı</h1>
+    <p class="text-sm text-slate-400 mb-6">
+      Telegram Chat ID bilginizi girin ve Türkiye'deki 81 ilden birini seçin. Her sabah seçtiğiniz şehre göre kıyafet önerisi alacaksınız.
+    </p>
 
-    <!-- Header -->
-    <header class="bg-slate-800/50 backdrop-blur border-b border-slate-700 py-6 text-center">
-        <h1 class="text-3xl font-bold tracking-tight text-indigo-400">🌤️ Bulut Tabanlı Kıyafet Önerici</h1>
-        <p class="text-slate-400 mt-2 text-sm">Sunucusuz (Serverless) ve Olay Tabanlı Otomasyon Sistemi</p>
-    </header>
+    <form id="prefForm" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-slate-300 mb-1">Telegram Chat ID</label>
+        <input
+          type="text"
+          id="chatId"
+          required
+          placeholder="Örn: 123456789"
+          class="w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-2.5 text-white focus:border-indigo-500 focus:outline-none"
+        />
+      </div>
 
-    <!-- Main Content -->
-    <main class="max-w-4xl mx-auto px-6 py-12 flex-grow">
-        <div class="grid md:grid-cols-2 gap-8 items-center">
-            <div>
-                <h2 class="text-2xl font-semibold mb-4 text-white">Proje Hakkında</h2>
-                <p class="text-slate-300 leading-relaxed mb-4">
-                    Bu sistem; geleneksel 7/24 çalışan pahalı sunucular yerine bulut bilişimin modern standartları olan **Serverless (Sunucusuz)** ve **Event-Driven (Olay Tabanlı)** mimariyle tasarlanmıştır.
-                </p>
-                <p class="text-slate-300 leading-relaxed">
-                    Her sabah otomatik olarak tetiklenen bulut görevleri, anlık hava durumu verilerini analiz eder ve kullanıcıya en uygun giyim kombinini Telegram üzerinden bildirir.
-                </p>
-            </div>
-            
-            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl">
-                <h3 class="text-lg font-medium text-indigo-300 mb-4">⚙️ Kullanılan Teknolojiler</h3>
-                <ul class="space-y-3 text-sm text-slate-300">
-                    <li class="flex items-center gap-2">✅ <strong>Bulut Otomasyonu:</strong> GitHub Actions (Azure Altyapısı)</li>
-                    <li class="flex items-center gap-2">✅ <strong>Programlama Dili:</strong> Python 3.10</li>
-                    <li class="flex items-center gap-2">✅ <strong>Hava Durumu Servisi:</strong> OpenWeatherMap API</li>
-                    <li class="flex items-center gap-2">✅ <strong>Bildirim Kanalı:</strong> Telegram Bot API</li>
-                    <li class="flex items-center gap-2">✅ <strong>Arayüz Barındırma:</strong> GitHub Pages (Static Hosting)</li>
-                </ul>
-            </div>
-        </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-300 mb-1">Şehir Seçin (81 İl)</label>
+        <select
+          id="citySelect"
+          required
+          class="w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-2.5 text-white focus:border-indigo-500 focus:outline-none"
+        >
+          <option value="">Şehir seçiniz...</option>
+          <option value="Adana">Adana</option>
+          <option value="Adiyaman">Adıyaman</option>
+          <option value="Afyonkarahisar">Afyonkarahisar</option>
+          <option value="Agri">Ağrı</option>
+          <option value="Amasya">Amasya</option>
+          <option value="Ankara">Ankara</option>
+          <option value="Antalya">Antalya</option>
+          <option value="Artvin">Artvin</option>
+          <option value="Aydin">Aydın</option>
+          <option value="Balikesir">Balıkesir</option>
+          <option value="Bilecik">Bilecik</option>
+          <option value="Bingol">Bingöl</option>
+          <option value="Bitlis">Bitlis</option>
+          <option value="Bolu">Bolu</option>
+          <option value="Burdur">Burdur</option>
+          <option value="Bursa">Bursa</option>
+          <option value="Canakkale">Çanakkale</option>
+          <option value="Cankiri">Çankırı</option>
+          <option value="Corum">Çorum</option>
+          <option value="Denizli">Denizli</option>
+          <option value="Diyarbakir">Diyarbakır</option>
+          <option value="Edirne">Edirne</option>
+          <option value="Elazig">Elazığ</option>
+          <option value="Erzincan">Erzincan</option>
+          <option value="Erzurum">Erzurum</option>
+          <option value="Eskisehir">Eskişehir</option>
+          <option value="Gaziantep">Gaziantep</option>
+          <option value="Giresun">Giresun</option>
+          <option value="Gumushane">Gümüşhane</option>
+          <option value="Hakkari">Hakkari</option>
+          <option value="Hatay">Hatay</option>
+          <option value="Isparta">Isparta</option>
+          <option value="Mersin">Mersin</option>
+          <option value="Istanbul">İstanbul</option>
+          <option value="Izmir">İzmir</option>
+          <option value="Kars">Kars</option>
+          <option value="Kastamonu">Kastamonu</option>
+          <option value="Kayseri">Kayseri</option>
+          <option value="Kirklareli">Kırklareli</option>
+          <option value="Kirsehir">Kırşehir</option>
+          <option value="Kocaeli">Kocaeli</option>
+          <option value="Konya">Konya</option>
+          <option value="Kutahya">Kütahya</option>
+          <option value="Malatya">Malatya</option>
+          <option value="Manisa">Manisa</option>
+          <option value="Kahramanmaras">Kahramanmaraş</option>
+          <option value="Mardin">Mardin</option>
+          <option value="Mugla">Muğla</option>
+          <option value="Mus">Muş</option>
+          <option value="Nevsehir">Nevşehir</option>
+          <option value="Nigde">Niğde</option>
+          <option value="Ordu">Ordu</option>
+          <option value="Rize">Rize</option>
+          <option value="Sakarya">Sakarya</option>
+          <option value="Samsun">Samsun</option>
+          <option value="Siirt">Siirt</option>
+          <option value="Sinop">Sinop</option>
+          <option value="Sivas">Sivas</option>
+          <option value="Tekirdag">Tekirdağ</option>
+          <option value="Tokat">Tokat</option>
+          <option value="Trabzon">Trabzon</option>
+          <option value="Tunceli">Tunceli</option>
+          <option value="Sanliurfa">Şanlıurfa</option>
+          <option value="Usak">Uşak</option>
+          <option value="Van">Van</option>
+          <option value="Yozgat">Yozgat</option>
+          <option value="Zonguldak">Zonguldak</option>
+          <option value="Aksaray">Aksaray</option>
+          <option value="Bayburt">Bayburt</option>
+          <option value="Karaman">Karaman</option>
+          <option value="Kirikkale">Kırıkkale</option>
+          <option value="Batman">Batman</option>
+          <option value="Sirnak">Şırnak</option>
+          <option value="Bartin">Bartın</option>
+          <option value="Ardahan">Ardahan</option>
+          <option value="Igdir">Iğdır</option>
+          <option value="Yalova">Yalova</option>
+          <option value="Karabuk">Karabük</option>
+          <option value="Kilis">Kilis</option>
+          <option value="Osmaniye">Osmaniye</option>
+          <option value="Duzce">Düzce</option>
+        </select>
+      </div>
 
-        <!-- Live Status Card -->
-        <div class="mt-12 bg-indigo-950/40 border border-indigo-800/50 rounded-xl p-6 text-center">
-            <h3 class="text-lg font-semibold text-indigo-200 mb-2">Sistem Durumu</h3>
-            <p class="text-sm text-indigo-300">Bulut Zamanlayıcı Aktif 🟢 | Her gün saat 08:00'de çalışıyor.</p>
-        </div>
-    </main>
+      <button
+        type="submit"
+        class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 rounded-lg transition cursor-pointer"
+      >
+        Tercihi Kaydet ve Telegram'a Bağla
+      </button>
+    </form>
 
-    <!-- Footer -->
-    <footer class="bg-slate-800/30 border-t border-slate-800 text-center py-4 text-xs text-slate-500">
-        Bulut Bilişim Bitirme Projesi © 2026
-    </footer>
+    <p id="statusMsg" class="mt-4 text-sm text-center"></p>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbx-HbqD4_sMCcgmgulKZbo8sXVKu6CDrkfYyNoWEiN2Nw9Dretnc4ktG0tYlx42AkHe/exec";
+
+    document.getElementById("prefForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const chatId = document.getElementById("chatId").value.trim();
+      const city = document.getElementById("citySelect").value;
+      const statusEl = document.getElementById("statusMsg");
+
+      statusEl.className = "mt-4 text-sm text-center text-indigo-300";
+      statusEl.textContent = "Kaydediliyor...";
+
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: chatId, city: city })
+        });
+
+        statusEl.className = "mt-4 text-sm text-center text-emerald-400";
+        statusEl.textContent = `✅ Kaydedildi! (${city} seçildi)`;
+      } catch (err) {
+        statusEl.className = "mt-4 text-sm text-center text-rose-400";
+        statusEl.textContent = "❌ Kayıt sırasında bir hata oluştu.";
+      }
+    });
+  </script>
+</body>
+</html>
 
 </body>
 </html>
