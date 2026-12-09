@@ -75,13 +75,21 @@ def build_message(city, forecast_data):
     e_temp = evening["main"]["temp"]
     e_desc = evening["weather"][0]["description"]
 
+    avg_temp = (m_temp + e_temp) / 2
+    temp_diff = abs(m_temp - e_temp)
+
     rain_expected = any(
         "rain" in (slot.get("weather", [{}])[0].get("main", "").lower())
         or slot.get("pop", 0) >= 0.4
         for slot in (morning, evening)
     )
 
-    advice = outfit_advice(m_temp, e_temp, rain_expected)
+    wind_expected = any(
+        slot.get("wind", {}).get("speed", 0) >= 7.0
+        for slot in (morning, evening)
+    )
+
+    advice = build_clothing_advice(avg_temp, temp_diff, rain_expected, wind_expected)
     return (
         f"🌤️ *{city} Günlük Hava ve Kıyafet Önerisi*\n\n"
         f"🌅 *Sabah ({morning['dt_txt'][11:16]}):* {m_temp:.1f}°C — {m_desc}\n"
