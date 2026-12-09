@@ -1,4 +1,4 @@
-name: Cloud Weather Bot Scheduler
+name: Hava Durumu ve Kiyafet Botu
 
 on:
   schedule:
