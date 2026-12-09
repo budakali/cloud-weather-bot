@@ -2,23 +2,22 @@ name: Cloud Weather Bot Scheduler
 
 on:
   schedule:
-    # Türkiye saati ile her sabah 08:00'de çalışır (UTC 05:00)
-    - cron: '0 5 * * *'
-  workflow_dispatch: # İstediğimiz zaman elle test edebilmemiz için
+    - cron: "30 4 * * *"
+  workflow_dispatch:
 
 jobs:
   run-bot:
     runs-on: ubuntu-latest
     steps:
-      - name: Kodlari Depodan Cek
+      - name: Depoyu Cek
         uses: actions/checkout@v4
 
-      - name: Python Ortamini Kur
+      - name: Python Kur
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: "3.11"
 
-      - name: Gerekli Kutuphaneleri Yukle
+      - name: Bagimliliklari Kur
         run: pip install requests
 
       - name: Botu Calistir
