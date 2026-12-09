@@ -39,26 +39,25 @@ def pick_slot(items, target_hours):
     return items[0] if items else None
 
 
-def outfit_advice(morning_temp, evening_temp, rain_expected):
-    avg_temp = (morning_temp + evening_temp) / 2
-    diff = morning_temp - evening_temp
-
-    if avg_temp < 8:
-        base = "Kalın mont, kazak ve kapalı ayakkabı tercih et."
-    elif avg_temp < 15:
-        base = "Ceket veya triko ile uzun kollu üst giy."
-    elif avg_temp < 22:
-        base = "Hafif hırka/gömlek ve rahat pantolon uygun olur."
+def build_clothing_advice(avg_temp: float, temp_diff: float, has_rain: bool, has_wind: bool) -> str:
+    if avg_temp <= 5:
+        base = "Bugün hava oldukça soğuk; kalın bir mont, bere ve atkı ile katmanlı giyinmen gün boyu üşümeni önler."
+    elif avg_temp <= 11:
+        base = "Gün boyunca serin bir hava hakim olacak; mont veya kalın bir kaban tercih etmen iyi olur."
+    elif avg_temp <= 17:
+        base = "Hava ne çok sıcak ne çok soğuk; hırka, sweatshirt veya hafif bir ceket gün için ideal bir denge sağlar."
+    elif avg_temp <= 23:
+        base = "Hava gayet keyifli ve ılık; tişört veya ince gömlek giyip yanına ince bir ceket ya da hırka alman yeterli."
     else:
-        base = "İnce ve nefes alan kıyafetler seç."
+        base = "Bugün hava sıcak olacak; ince, nefes alan ve açık renkli kıyafetler seçmen gün boyu rahat etmeni sağlar."
 
     extras = []
-    if diff >= 6:
-        extras.append("Akşam serinleyeceği için yanına ekstra kat al.")
-    elif diff <= -6:
-        extras.append("Sabah serin, akşam daha ılık; katmanlı giyin.")
-    if rain_expected:
-        extras.append("Yağış ihtimali var, su geçirmez üst veya şemsiye bulundur.")
+    if temp_diff >= 8:
+        extras.append("Gün içinde sıcaklık belirgin şekilde değişecek; sabah ve akşam serinliğine karşı üzerine kolayca çıkarabileceğin bir kat almanı öneririm.")
+    if has_rain:
+        extras.append("Gün içinde yağış ihtimali görünüyor; su geçirmez bir dış giyim veya şemsiye almayı unutma.")
+    if has_wind:
+        extras.append("Rüzgar hissedilen sıcaklığı düşürebilir; rüzgar kesen bir ceket veya mont seçmek konforunu artırır.")
 
     return " ".join([base] + extras)
 
