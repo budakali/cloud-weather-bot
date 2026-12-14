@@ -65,7 +65,7 @@ def build_clothing_advice(avg_temp: float, temp_diff: float, has_rain: bool, has
 def build_message(city, forecast_data):
     entries = forecast_data.get("list", [])
     morning = pick_slot(entries, [6, 9, 12])
-    evening = pick_slot(entries, [18, 21])
+    evening = pick_slot(entries, [18])
 
     if not morning or not evening:
         return f"📍 {city}: Tahmin verisi alınamadı."
