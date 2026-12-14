@@ -2,8 +2,8 @@ name: Hava Durumu ve Kiyafet Botu
 
 on:
   schedule:
-    - cron: "0 4 * * *"   # Her gün 07:00 Türkiye saati (UTC+3)
-  workflow_dispatch:       # Elle test etmek için     # Elle test etmek için
+    - cron: "0 4 * * *"
+  workflow_dispatch:      
 
 jobs:
   run-bot:
