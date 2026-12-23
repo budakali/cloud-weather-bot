@@ -2,7 +2,7 @@ name: Hava Durumu ve Kiyafet Botu
 
 on:
   schedule:
-    - cron: "30 7 * * *"
+    - cron: "30 4 * * *"
   workflow_dispatch:
 
 jobs:
